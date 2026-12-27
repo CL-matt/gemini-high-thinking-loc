@@ -103,6 +103,6 @@ Firefox 正式版默认不允许永久安装未签名本地扩展，使用油猴
 
 ## 开源协议 / License
 
-本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。 Fk u anthropic!
+本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。 Fk banthropic!
 
 > 本协议属于 Source-Available 许可：向除第 2 条定义的受限主体（Excluded Party）之外的所有个人与组织授予与 MIT 相同的自由使用、修改、分发与商用权限，同时明确保留针对受限主体的所有权利。完整条款请参阅 [LICENSE](./LICENSE)。
