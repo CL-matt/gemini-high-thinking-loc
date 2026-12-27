@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 思考强度锁定</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="logo" />
+        <div>
+          <h1 class="title">Gemini 思考强度锁定</h1>
+          <p class="subtitle">gemini.google.com</p>
+        </div>
+      </div>
+      <label class="switch" title="启用或暂停自动锁定">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card" id="statusCard">
+      <div class="status-row">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">正在读取当前标签页状态...</span>
+      </div>
+      <div class="status-meta" id="statusMeta"></div>
+    </section>
+
+    <section class="field">
+      <label class="label" for="targetLevel">目标思考强度</label>
+      <div class="segmented" id="levelGroup" role="radiogroup" aria-label="目标思考强度">
+        <button type="button" class="seg-btn" data-level="low">Low / 低</button>
+        <button type="button" class="seg-btn" data-level="medium">Medium / 中</button>
+        <button type="button" class="seg-btn active" data-level="high">High / 高</button>
+        <button type="button" class="seg-btn" data-level="extra">Extra</button>
+      </div>
+    </section>
+
+    <section class="field">
+      <label class="label">锁定策略</label>
+      <div class="mode-list">
+        <label class="mode-option">
+          <input type="radio" name="lockMode" value="always" checked />
+          <div class="mode-body">
+            <span class="mode-title">始终固定（推荐）</span>
+            <span class="mode-desc">每次打开、新建对话或强度重置后，自动切回目标强度</span>
+          </div>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="lockMode" value="new-chat" />
+          <div class="mode-body">
+            <span class="mode-title">仅新对话自动设置</span>
+            <span class="mode-desc">打开页面或新建对话时设为目标强度，允许当前对话手动改档</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="field">
+      <label class="label" for="autoFallbackModel">遇到 Auto 时自动切到</label>
+      <input
+        type="text"
+        id="autoFallbackModel"
+        class="text-input"
+        placeholder="默认 Neon（也可填 Helium；留空不切换）"
+        autocomplete="off"
+      />
+    </section>
+
+    <section class="field">
+      <label class="label" for="modelKeyword">始终强制固定模型（可选）</label>
+      <input
+        type="text"
+        id="modelKeyword"
+        class="text-input"
+        placeholder="留空则允许手动切换 Neon / Helium"
+        autocomplete="off"
+      />
+    </section>
+
+    <footer class="footer">
+      <label class="debug-toggle">
+        <input type="checkbox" id="debugToggle" />
+        <span>调试日志</span>
+      </label>
+      <div class="footer-actions">
+        <button type="button" id="diagBtn" class="ghost-btn" title="复制页面选择器诊断信息（不含对话内容）">复制诊断</button>
+        <button type="button" id="applyBtn" class="primary-btn">立即应用</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
